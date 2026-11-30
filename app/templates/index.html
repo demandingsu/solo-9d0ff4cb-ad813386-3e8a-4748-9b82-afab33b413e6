@@ -41,6 +41,31 @@
     <span>格内数字：该歌手已连续演唱拍数</span>
   </section>
 
+  <section id="listen" class="listen">
+    <div class="listen-head">
+      <h2>换气试听</h2>
+      <p class="hint">每人选一段本地 WAV；所有录音从乐句首拍对齐、同时播放。换气试听时轮到谁换气，
+        就把那一轨静音一整拍，下一拍从录音对应位置继续，其他轨照常。</p>
+      <p id="listen-lock-note" class="lock-note" hidden>● 试听中：歌手、录音、总拍数与速度已固定；
+        候选拍、连唱上限仍可修改并重排。</p>
+    </div>
+    <div class="listen-controls">
+      <label class="bpm-field">每分钟拍数
+        <input id="bpm-input" type="number" min="20" max="240" step="1" value="60">
+      </label>
+      <div class="mode-switch" role="group" aria-label="听法">
+        <button id="btn-mode-breath" type="button" data-mode="breath" class="on">换气试听</button>
+        <button id="btn-mode-original" type="button" data-mode="original">原声混音</button>
+      </div>
+      <button id="btn-listen-start" type="button" class="primary">开始播放</button>
+      <button id="btn-listen-stop" type="button" hidden>停止</button>
+    </div>
+    <p id="listen-hint" class="listen-hint"></p>
+    <div id="recording-list" class="recordings"></div>
+    <div class="progress" aria-hidden="true"><div id="listen-progress"></div></div>
+    <div id="listen-status" class="listen-status">选好录音后点「开始播放」。</div>
+  </section>
+
   <section id="singer-cards" class="cards"></section>
 
   <section id="new-phrase-dialog" class="dialog" hidden>
@@ -63,6 +88,7 @@
   </section>
 </main>
 
+<script src="{{ url_for('static', filename='playback.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
