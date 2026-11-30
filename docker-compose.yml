@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    image: breathe-rehearsal:latest
+    container_name: breathe-rehearsal
+    ports:
+      - "8000:8000"
+    volumes:
+      # SQLite 数据库持久化到宿主机，重建容器不丢现用表和锁定记号
+      - ./data:/data
+    restart: unless-stopped

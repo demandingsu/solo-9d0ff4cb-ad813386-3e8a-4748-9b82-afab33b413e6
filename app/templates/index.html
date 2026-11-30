@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合唱换气排班排练页</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <h1>合唱换气排班</h1>
+  <p class="subtitle">同一声部长音轮流换气 · 全组换气次数最少 · 锁定记号重排保留</p>
+</header>
+
+<main>
+  <section class="toolbar">
+    <button id="btn-new" type="button">新建乐句</button>
+    <button id="btn-recompute" type="button" class="primary">按当前参数重排</button>
+    <button id="btn-discard" type="button" hidden>放弃修改</button>
+    <label class="beats-edit">乐句拍数
+      <input id="beats-input" type="number" min="1" max="24">
+    </label>
+    <span id="edit-flag" class="edit-flag" hidden>● 有未提交的参数修改</span>
+  </section>
+
+  <section id="message" class="message" hidden></section>
+
+  <section class="grid-wrap">
+    <table id="schedule">
+      <thead>
+        <tr id="head-row"></tr>
+      </thead>
+      <tbody id="schedule-body"></tbody>
+    </table>
+  </section>
+
+  <section class="legend">
+    <span><i class="cell-demo breath"></i>换气拍（占一拍，点击可锁定/解锁）</span>
+    <span><i class="cell-demo locked"></i>已锁定记号（重排必保留）</span>
+    <span><i class="cell-demo cand"></i>可换气候选拍</span>
+    <span>格内数字：该歌手已连续演唱拍数</span>
+  </section>
+
+  <section id="singer-cards" class="cards"></section>
+
+  <section id="new-phrase-dialog" class="dialog" hidden>
+    <div class="dialog-box">
+      <h2>新建乐句</h2>
+      <p class="hint">将清空当前排班与全部锁定记号。人数 2～4，拍数 1～24。</p>
+      <label>拍数 <input id="np-beats" type="number" min="1" max="24" value="12"></label>
+      <label>人数
+        <select id="np-count">
+          <option>2</option><option>3</option>
+          <option selected>4</option>
+        </select>
+      </label>
+      <div id="np-singers"></div>
+      <div class="dialog-actions">
+        <button id="np-cancel" type="button">取消</button>
+        <button id="np-ok" type="button" class="primary">创建并重排</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
